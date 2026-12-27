@@ -1,6 +1,6 @@
 const userModel = require("../models/user.model");
-const crypto = require("crypto");
 const jwt = require("jsonwebtoken");
+const bcrypt = require("bcryptjs");
 
  
 
@@ -23,7 +23,7 @@ async function resgisterController(req, res)  {
     });
   }
 
-  const hash = crypto.createHash("sha256").update(password).digest("hex");
+  const hash = await bcrypt.hash(password , 10);
   const user = await userModel.create({
     username,
     email,
@@ -66,9 +66,9 @@ async function loginController (req, res)  {
     });
   }
 
-  const hash = crypto.createHash("sha256").update(password).digest("hex");
+  
 
-  const isPassMatched = user.password == hash;
+  const isPassMatched = await bcrypt.compare(password , user.password)
   if (!isPassMatched) {
     return res.status(401).json({
       message: "invalid email or password.",
