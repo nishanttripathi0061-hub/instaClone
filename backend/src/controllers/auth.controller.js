@@ -2,12 +2,14 @@ const userModel = require("../models/user.model");
 const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 
- 
-
-
 // resgister controller
-async function resgisterController(req, res)  {
+async function resgisterController(req, res) {
   const { email, username, password, bio, profileImage } = req.body;
+  if (!username || !email || !password) {
+    return res
+      .status(400)
+      .json({ message: "Username, email and password are required." });
+  }
 
   const isUserExists = await userModel.findOne({
     $or: [{ username }, { email }],
@@ -16,14 +18,14 @@ async function resgisterController(req, res)  {
   if (isUserExists) {
     return res.status(409).json({
       message:
-        "User already exists : " +
+        "User already exists: " +
         (isUserExists.email == email
-          ? "email already exists"
-          : "username already exists"),
+          ? "this email is already registered."
+          : "this username is already taken."),
     });
   }
 
-  const hash = await bcrypt.hash(password , 10);
+  const hash = await bcrypt.hash(password, 10);
   const user = await userModel.create({
     username,
     email,
@@ -35,6 +37,7 @@ async function resgisterController(req, res)  {
   const token = jwt.sign(
     {
       id: user._id,
+      
     },
     process.env.JWT_SECRET,
     { expiresIn: "1d" },
@@ -43,7 +46,7 @@ async function resgisterController(req, res)  {
   res.cookie("token", token);
 
   res.status(201).json({
-    message: "user created successfully",
+    message: "User registered successfully.",
     user: {
       username: user.username,
       email: user.email,
@@ -51,27 +54,29 @@ async function resgisterController(req, res)  {
       profileImage: user.profileImage,
     },
   });
-};
-
+}
 
 // login controller
-async function loginController (req, res)  {
+async function loginController(req, res) {
   const { username, email, password } = req.body;
+  if ((!username && !email) || !password) {
+    return res
+      .status(400)
+      .json({ message: "Username or email, and password are required." });
+  }
 
   const user = await userModel.findOne(email ? { email } : { username });
 
   if (!user) {
     return res.status(404).json({
-      message: "user is not registered",
+      message: "User not found.",
     });
   }
 
-  
-
-  const isPassMatched = await bcrypt.compare(password , user.password)
+  const isPassMatched = await bcrypt.compare(password, user.password);
   if (!isPassMatched) {
     return res.status(401).json({
-      message: "invalid email or password.",
+      message: "Invalid credentials.",
     });
   }
 
@@ -86,7 +91,7 @@ async function loginController (req, res)  {
   res.cookie("token", token);
 
   res.status(200).json({
-    message: "user logged in successfully",
+    message: "User logged in successfully.",
     user: {
       username: user.username,
       email: user.email,
@@ -94,10 +99,9 @@ async function loginController (req, res)  {
       profileImage: user.profileImage,
     },
   });
-};
-
-
-module.exports={
-    resgisterController,
-    loginController
 }
+
+module.exports = {
+  resgisterController,
+  loginController,
+};

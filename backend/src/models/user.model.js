@@ -6,7 +6,7 @@ const userSchema = mongoose.Schema(
       type: String,
       required: true,
       unique: true,
-      match: [/^\S+$/, "Username mein space allowed nahi hai"],
+      match: [/^\S+$/, "Username must not contain spaces."],
     },
     email: {
       type: String,
@@ -14,7 +14,7 @@ const userSchema = mongoose.Schema(
       unique: true,
       trim: true,
       lowercase: true,
-      match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Sahi email daalo"],
+      match: [/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "Please enter a valid email address."],
     },
     password: {
       type: String,
