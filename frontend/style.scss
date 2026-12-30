@@ -1,0 +1,56 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap");
+
+// ---------- Colors (change the look from here) ----------
+:root {
+  --ink: #141a19;
+  --muted: #56635f;
+  --line: #d5dedb;
+  --surface: #ffffff;
+  --page: #ffffff;
+  --brand: #0f6b5a;
+  --brand-dark: #0f4a40;
+}
+
+// ---------- Reset ----------
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+// ---------- Base ----------
+body {
+  font-family: "Figtree", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background-color: var(--page);
+}
+
+input,
+button {
+  font: inherit;
+}
+
+a {
+  color: var(--brand);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid rgba(15, 107, 90, 0.5);
+  outline-offset: 2px;
+}

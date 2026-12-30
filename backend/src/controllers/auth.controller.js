@@ -37,7 +37,6 @@ async function resgisterController(req, res) {
   const token = jwt.sign(
     {
       id: user._id,
-      
     },
     process.env.JWT_SECRET,
     { expiresIn: "1d" },
@@ -101,7 +100,26 @@ async function loginController(req, res) {
   });
 }
 
+async function getMeController(req, res) {
+  
+  const user = await userModel.findById(req.userId);
+  if (!user) {
+    return res.status(404).json({ message: "User not found." });
+  }
+  res.status(200).json({
+
+    message: "User fetched successfully.",
+    user: {
+      username: user.username,
+      email: user.email,
+      bio: user.bio,
+      profileImage: user.profileImage,
+    },
+  });
+}
+
 module.exports = {
   resgisterController,
   loginController,
+  getMeController
 };

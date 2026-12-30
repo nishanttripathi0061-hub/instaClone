@@ -25,7 +25,7 @@ userRouter.post(
   authMiddleware,
   rejectRequestController,
 );
-userRouter.get("/followers" , authMiddleware , followersList)
+userRouter.get("/followers", authMiddleware, followersList);
 userRouter.get("/following", authMiddleware, followingList);
 
 module.exports = userRouter;

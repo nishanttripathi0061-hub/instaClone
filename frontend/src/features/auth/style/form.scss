@@ -1,0 +1,266 @@
+// Login and Register: phone with the app's feed on one side, the form on the other.
+// On small screens the phone goes behind and the form sits at the bottom
+
+$green: #0f4a40;
+$shadow: rgba(2, 24, 20, 0.5);
+$yellow: #ffc64a;
+$yellow-light: #ffd57a;
+$heart: #ff4a63;
+$text: #141a19;
+
+.auth-page {
+  position: relative;
+  overflow: hidden;
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: auto 340px;
+  justify-content: center;
+  align-items: center;
+  column-gap: clamp(70px, 9vw, 120px);
+  padding: 40px 24px;
+  color: #ffffff;
+  background-color: $green;
+}
+
+// Shown while the request is running
+.auth-loading {
+  grid-template-columns: auto;
+}
+
+// ---------- Form ----------
+.form-container {
+  h1 {
+    margin-bottom: 22px;
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  input,
+  button {
+    width: 100%;
+    min-height: 52px;
+    border: none;
+    border-radius: 12px;
+  }
+
+  input {
+    padding: 0 18px;
+    color: $text;
+    background-color: #ffffff;
+
+    &::placeholder {
+      color: #56635f;
+      opacity: 1;
+    }
+
+    &:focus {
+      outline: 3px solid $yellow;
+      outline-offset: 2px;
+    }
+  }
+
+  button {
+    margin-top: 4px;
+    color: #1d2a10;
+    font-weight: 700;
+    background-color: $yellow;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+
+    &:hover {
+      background-color: $yellow-light;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  p {
+    margin-top: 10px;
+  }
+
+  .error {
+    margin-top: 0;
+    color: #ffb9c1;
+    font-weight: 600;
+  }
+
+  a {
+    color: $yellow-light;
+    font-weight: 700;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 2px;
+  }
+}
+
+// ---------- Phone ----------
+.phone {
+  position: relative;
+  width: 310px;
+  height: 630px;
+  padding: 11px;
+  color: $text;
+  background-color: #0a0f0e;
+  border-radius: 46px;
+  box-shadow: 0 30px 60px $shadow;
+  transform: rotate(-5deg);
+
+  img {
+    display: block;
+    object-fit: cover;
+  }
+
+  svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+}
+
+.phone-screen {
+  height: 100%;
+  overflow: hidden;
+  font-size: 13px;
+  background-color: #ffffff;
+  border-radius: 36px;
+}
+
+.phone-stories {
+  display: flex;
+  gap: 10px;
+  padding: 34px 14px 12px;
+
+  img {
+    flex: none;
+    width: 54px;
+    height: 54px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    outline: 2px solid $heart;
+  }
+}
+
+.phone-user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px 10px;
+  font-weight: 700;
+
+  img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+  }
+}
+
+.phone-post {
+  width: 100%;
+  height: 296px;
+}
+
+.phone-icons {
+  display: flex;
+  gap: 14px;
+  padding: 12px 14px 6px;
+
+  .liked {
+    color: $heart;
+    fill: currentColor;
+  }
+}
+
+.phone-caption {
+  padding: 0 14px;
+}
+
+// "24 likes" bubble on the edge of the phone
+.phone-likes {
+  position: absolute;
+  top: 292px;
+  right: -46px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  background-color: $heart;
+  border-radius: 16px;
+  box-shadow: 0 12px 24px $shadow;
+  transform: rotate(9deg);
+
+  svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
+}
+
+// ---------- Small screens ----------
+@media (max-width: 800px) {
+  .auth-page {
+    grid-template-columns: 1fr;
+    align-items: end;
+    padding: 170px 0 0; // at least this much of the phone is always visible
+  }
+
+  .auth-loading {
+    align-items: center;
+    justify-items: center;
+    padding: 24px;
+  }
+
+  .phone {
+    position: absolute;
+    top: 34px;
+    left: 50%;
+    width: 286px;
+    margin-left: -143px; // half of the width, keeps it in the center
+    transform: rotate(-4deg);
+  }
+
+  .phone-likes {
+    top: 200px;
+    right: -34px;
+  }
+
+  .form-container {
+    position: relative; // above the phone
+    padding: 26px max(24px, calc(50% - 200px)) 30px;
+    background-color: $green;
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -18px 30px rgba(2, 24, 20, 0.35);
+
+    h1 {
+      margin-bottom: 16px;
+      font-size: 38px;
+    }
+
+    p {
+      text-align: center;
+    }
+  }
+}
